@@ -1,0 +1,15 @@
+
+# These all the required informations
+[info]
+Name = "test-pack"
+Description = "Pack tester"
+Version = "1.0"
+Creator = "xycert"
+Python_version = "3.14>="
+# These are optional
+#url = https://github.com/yourname/project
+#author_email = you@gmail.com
+#Main_file = "main.py"
+
+# If the software not using any sort of pypi package you not need to write down [pypi-depends]
+#pypi_depends = []

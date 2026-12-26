@@ -1,0 +1,11 @@
+[info]
+Name = "DrawArt"
+Description = "Draws an art"
+Version = "1.0"
+Creator = "xycert"
+Python_version = "3.14>="
+
+Main_file = "main1.py"
+pypi_depends = [
+    "art"
+]

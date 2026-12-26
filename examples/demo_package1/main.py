@@ -1,0 +1,1 @@
+print("The template package is installed and run down!")
