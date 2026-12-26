@@ -32,7 +32,7 @@ def arg(arg_n: int) -> str:
         return None
 
 def check_pkg_struct(pkg_name: str):
-    pkg_file = f"{pkg_name}/Package.toml"
+    pkg_file = f"{pkg_name}/pypack_package.toml"
     
     # check dir is exists
     if not (os.path.isdir(pkg_name)):
@@ -41,24 +41,24 @@ def check_pkg_struct(pkg_name: str):
 
     # check package toml exists
     if not os.path.exists(pkg_file):
-        msg.problem("Package.toml is not exists!")
+        msg.problem("pypack_package.toml is not exists!")
         sys.exit(0)
 
 def readToml(packageDir: str):
     d = dict()
 
-    # check package.toml's syntax
+    # check pypack_package.toml's syntax
     try:
-        with open(f"{packageDir}/Package.toml", "rb") as f:
+        with open(f"{packageDir}/pypack_package.toml", "rb") as f:
             d = tomllib.load(f)
 
     except tomllib.TOMLDecodeError as e:
-        msg.problem(f"Something is wrong in Package.toml:")
+        msg.problem(f"Something is wrong in pypack_package.toml:")
         print(e)
         sys.exit(0)
 
     except:
-        msg.problem(f"Something went wrong in Package.toml checking!")
+        msg.problem(f"Something went wrong in pypack_package.toml checking!")
         sys.exit(0)
 
 
@@ -126,7 +126,7 @@ def build_handler():
 
     # logging
     msg.info(f"Packaging: {arg2}")
-    msg.info(f"Checking {arg2}/Package.toml...", False)
+    msg.info(f"Checking {arg2}/pypack_package.toml...", False)
     name, dsc, ver, crea, pyver, pypi, pkg_main_file = readToml(arg2)
 
     msg.info("Extracted information: ", False)
@@ -172,7 +172,7 @@ def run_handler():
         shutil.unpack_archive(arg2, arg2.strip(".zip"))
         msg.info(f"Done unpacking...", False)
 
-    msg.info("Checking Package.toml...", False)
+    msg.info("Checking pypack_package.toml...", False)
     check_pkg_struct(arg2_unziped)
     name, dsc, ver, crea, pyver, pypi_pkgs, pkg_main_file = readToml(arg2_unziped)
 
@@ -190,10 +190,10 @@ def run_handler():
         msg.info(f"Creating venv: {pkg_venv}", False)
         venv.create(pkg_venv, with_pip=True)
 
-        msg.info("Installing packages to the venv", False)
-
-        for i in pypi_pkgs:
-            subprocess.run([f"{python_exe}", "-m", "pip", "install", f"{i}"])
+        if pypi_pkgs != None:
+            msg.info("Installing packages to the venv", False)
+            for i in pypi_pkgs:
+                subprocess.run([f"{python_exe}", "-m", "pip", "install", f"{i}"])
 
     subprocess.run([f"{python_exe}", f"{arg2_unziped}/{pkg_main_file}"])
 
@@ -202,7 +202,7 @@ def clear_handler():
 
     # check the arg2
     if arg2 == None:
-        msg.problem("Provide a pypack project!")
+        msg.problem("Provide a pypack_package.toml project!")
         sys.exit(0)
 
     # check its exists
