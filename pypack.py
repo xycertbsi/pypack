@@ -197,24 +197,6 @@ def run_handler():
 
     subprocess.run([f"{python_exe}", f"{arg2_unziped}/{pkg_main_file}"])
 
-def clear_handler():
-    arg2 = arg(2)
-
-    # check the arg2
-    if arg2 == None:
-        msg.problem("Provide a pypack_package.toml project!")
-        sys.exit(0)
-
-    # check its exists
-    if not (os.path.isdir(arg2)):
-        msg.problem("Directory not exists!")
-        sys.exit(0)
-
-    msg.info(f"Clearning out: {arg2}")
-    shutil.rmtree(arg2)
-    shutil.rmtree(f"{arg2}_venv")
-
-
 def phelp():
     print("help placehorder")
     sys.exit(0)
@@ -230,9 +212,6 @@ def main_handler():
 
     elif arg(1) == "run":
         run_handler()
-
-    elif arg(1) == "clear":
-        clear_handler()
 
     else: msg.warning(f"Unknown command: {arg(1)}"); phelp()
 
